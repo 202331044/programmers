@@ -1,7 +1,7 @@
 # Level 3 Problems
 
 ## Summary
-- Total Solved: 10
+- Total Solved: 15
 
 ---
 
@@ -130,5 +130,70 @@
 		- Collected all installed structures and sorted them according to the required output order.
 	- 2nd solution:
 		- Eliminated the sorting step by adjusting the traversal order when collecting the installed structures.
+
+### 41. 표현 가능한 이진트리 (representable_binary_tree)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Converted each number into a binary string and padded it with leading zeros to form a full binary tree.
+		- Checked whether each node position satisfies the binary tree representation rules using index calculations.
+	- 2nd solution:
+		- Used `Divide and Conquer` to recursively validate each subtree by splitting it at the middle index.
+		- Checked that if a parent node is `0`, all its descendants must also be `0`.
+
+### 42. 110 옮기기 (move_110)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Counted the occurrences of `110` and removed them from the original string.
+		- Compared `110` + substring with substring + `110` to find the optimal insertion position.
+		- Inserted all removed `110` occurrences at the optimal position.
+	- 2nd solution:
+		- Used the same approach as the 1st solution to count and remove occurrences of `110`.
+		- Found the position of the last `0` and inserted all removed `110` occurrences immediately after it.
+
+### 43. 외벽 점검 (exterior_wall_inspection)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Used `DFS` to explore all possible combinations of weak points and friends.
+		- Used a `bitmask` to track visited weak points.
+	- 2nd solution:
+		- Simplified the coverage calculation using modular arithmetic.
+		- Used `(weak[k] - weak[i] + n) % n` to calculate the circular distance between weak points.
+		- Added pruning conditions to avoid unnecessary recursive calls.
+
+### 44. 카운트 다운 (countdown)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Used two separate vectors to track the minimum number of darts and the maximum number of single or bull scores.
+		- Used `Dynamic Programming` to calculate the optimal scores.
+	- 2nd solution:
+		- Combined both values into a single vector of pairs.
+		- Used the same `Dynamic Programming` approach while simplifying the state management.
+
+### 45. 등산코스 정하기 (choose_hiking_course)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Used a `Union-Find` data structure to manage connected components and determine available routes.
+		- Sorted paths by ascending edge weight.
+		- Tracked gate, summit, and intermediate nodes to avoid invalid routes.
+	- 2nd solution:
+		- Used a modified `Dijkstra` algorithm to find the minimum intensity routes.
+		- Used a `priority queue` to process nodes in ascending order of intensity.
+		- Initialized all gates with an intensity of `0` and excluded other gates from traversal.
+		- Updated the intensity using the maximum edge weight along each route.
 
 ---
