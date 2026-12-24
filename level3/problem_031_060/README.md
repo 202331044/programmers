@@ -1,7 +1,7 @@
 # Level 3 Problems
 
 ## Summary
-- Total Solved: 15
+- Total Solved: 20
 
 ---
 
@@ -195,5 +195,71 @@
 		- Used a `priority queue` to process nodes in ascending order of intensity.
 		- Initialized all gates with an intensity of `0` and excluded other gates from traversal.
 		- Updated the intensity using the maximum edge weight along each route.
+
+### 46. 스타 수열 (star_sequence)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Iterated over every possible common element.
+		- Greedily constructed valid subsequences using a `visited` array.
+	- 2nd solution:
+		- Replaced `unordered_set` and `map` with a `vector` of size `N`.
+		- Used greedy selection to construct valid pairs, tracking the previous pair's ending index with `preIdx` to prevent overlaps.
+		- Added early pruning when the maximum possible length cannot exceed the current answer.
+
+### 47. N으로 표현 (express_with_n)
+
+- Time: N/A
+- Solved by Myself: No
+- Notes:
+	- 1st attempt:
+		- Tried using `DP` to track the minimum number of N's required for each possible number.
+		- Failed to properly consider combinations of previously calculated cases.
+	- 1st solution:
+		- Used `vector<set<int>>` to store all possible numbers based on the number of N's used.
+		- Combined previously calculated cases using `+`, `-`, `*`, and `/`.
+		- Used `set` to eliminate duplicate results.
+		- Checked concatenated numbers (e.g. N, NN, NNN) separately.
+ 
+### 48. 아이템 줍기 (item_pickup)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Constructed rectangle boundary paths by checking adjacent points.
+		- Excluded points inside other rectangles.
+		- Checked edge midpoints to prevent invalid routes through overlapping rectangle interiors.
+		- Used `BFS` to find the shortest path along the boundaries.
+	- 2nd solution:
+		- Doubled map coordinates to avoid ambiguity when traversing rectangle boundaries.
+		- Filled rectangle areas and removed their inner regions to preserve only valid boundaries.
+
+### 49. 표 병합 (table_merge)
+
+- Time: N/A
+- Solved by Myself: Yes
+- Notes:
+	- 1st solution:
+		- Created a `Table` class with a `Cell` structure storing parent coordinates and values.
+		- Used parent references and path compression to manage merged cells.
+	- 2nd solution:
+		- Separated parent and value information into independent arrays.
+		- Used 1D indexing to simplify parent management.
+
+### 50. 선입 선출 스케줄링 (fifo_scheduling)
+
+- Time: N/A
+- Solved by Myself: No
+- Notes:
+	- 1st attempt:
+		- Used a `priority_queue` to simulate task assignments based on each core's next available time.
+		- Resulted in a time limit exceeded error due to processing tasks one by one.
+	- 1st solution:
+		- Used `binary search` to find the minimum time required to process the Nth task.
+		- Counted the total number of tasks processed by all cores within a given time.
+		- Checked cores in index order to identify which core processes the Nth task.
 
 ---
